@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "github-templates:sync": "node github-templates/sync.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "markdown:check": "prettier --check \"**/*.md\"",
+    "markdown:format": "prettier --write \"**/*.md\""
   },
   "engines": {
     "node": ">=24"
@@ -13,6 +15,7 @@
   "packageManager": "pnpm@10.30.2",
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "prettier": "^3.10.3",
     "typescript": "^7.1.2"
   }
 }
