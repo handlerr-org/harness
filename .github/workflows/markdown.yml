@@ -19,4 +19,6 @@ jobs:
           node-version-file: package.json
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm markdown:check
+      - run: pnpm markdown:format
+      - name: 整形されていないファイルがないか確かめる
+        run: git diff --exit-code

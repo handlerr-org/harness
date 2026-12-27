@@ -6,7 +6,6 @@
   "scripts": {
     "github-templates:sync": "node github-templates/sync.ts",
     "typecheck": "tsc",
-    "markdown:check": "prettier --check \"**/*.md\"",
     "markdown:format": "prettier --write \"**/*.md\""
   },
   "engines": {
