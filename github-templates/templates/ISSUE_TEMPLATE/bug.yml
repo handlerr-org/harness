@@ -1,4 +1,4 @@
-name: バグ
+name: Bug
 description: 期待どおりに動かないものを直す
 labels: ["bug"]
 body:

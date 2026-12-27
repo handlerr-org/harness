@@ -1,4 +1,4 @@
-name: 雑務
+name: Chore
 description: 設定・ドキュメント・依存関係の更新など
 labels: ["chore"]
 body:
