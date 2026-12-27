@@ -1,4 +1,4 @@
-# push するコミットがフォーマット済みで、lint に通るかを確かめる。どちらかがだめなら止める。
+# push するコミットがフォーマット済みで、lint と型チェックに通るかを確かめる。どれかがだめなら止める。
 pnpm format
 if ! git diff --quiet; then
   echo "フォーマットされていないファイルがあります。フォーマットした結果をコミットしてから push してください。" >&2
@@ -6,3 +6,4 @@ if ! git diff --quiet; then
   exit 1
 fi
 pnpm lint
+pnpm typecheck
