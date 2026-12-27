@@ -14,6 +14,6 @@
 - ハーネスは特定の AI エージェント（Claude Code、Codex、Cursor など）に依らない Markdown で書き、人が読んでも分かるようにする。ツール固有の設定や書式を前提にしない。
 - 使い方は、その目的のディレクトリの `README.md` に書く。ルートの `README.md` には各プロダクトへの入れ方だけを書き、ディレクトリの一覧は書かない。
 - README には、ファイルを見れば分かること（ファイル名の一覧、版、スクリプト名、ラベル名など）を書き写さない。どのファイルを見ればよいかを書く。
-- 整形は oxfmt（`pnpm format`）、lint は oxlint（`pnpm lint`、警告も失敗にする）で行う。Markdown だけでなく、TypeScript のスクリプトも対象にする。CI（`.github/workflows/ci.yml`）は整形して差分が出たら失敗し、lint で問題があれば失敗する。CI ではファイルを直さない。手元では husky のフックで確かめる（pre-commit でコミットするファイルを整形してコミットに含め、lint を実行する。pre-push で整形されていないファイルがあるか、lint で問題があれば止める）。フックは `pnpm install` で有効になる。
+- 整形は oxfmt（`pnpm format`）、lint は oxlint（`pnpm lint`、警告も失敗にする）で行う。Markdown だけでなく、TypeScript のスクリプトも対象にする。CI（`.github/workflows/ci.yml`）は整形して差分が出たら失敗し、lint か型チェック（`pnpm typecheck`）で問題があれば失敗する。CI ではファイルを直さない。手元では husky のフックで確かめる（pre-commit でコミットするファイルを整形してコミットに含め、lint を実行する。pre-push で整形されていないファイルがあるか、lint で問題があれば止める）。フックは `pnpm install` で有効になる。
 - このリポジトリは Public。秘密情報や、外に出せない社内情報を置かない。
 - 各プロダクトは submodule の版を固定して使う。スクリプトの引数や出力を変えるときは、使っているプロダクトが壊れないようにする。
