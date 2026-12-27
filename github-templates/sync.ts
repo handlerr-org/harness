@@ -1,7 +1,7 @@
 // github-templates/templates/ にある Issue / PR テンプレートを、対象リポジトリの .github/ にコピーする。
-// 使い方: pnpm --dir <harness のパス> github-templates:sync [<対象リポジトリのパス>]
-//   パスを省略すると、harness を submodule として入れているリポジトリを対象にする。
-// 対象の .github/ にある、harness が管理しないファイルには触れない。
+// 使い方: pnpm --dir <Harness のパス> github-templates:sync [<対象リポジトリのパス>]
+//   パスを省略すると、Harness を submodule として入れているリポジトリを対象にする。
+// 対象の .github/ にある、Harness が管理しないファイルには触れない。
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -18,7 +18,7 @@ function fail(message: string, code = 1): never {
 
 function findTarget(arg: string | undefined): string {
   if (arg) {
-    // pnpm run は harness に移動してから実行するので、相対パスは呼び出し元の場所から解決する。
+    // pnpm run は Harness のディレクトリに移動してから実行するので、相対パスは呼び出し元の場所から解決する。
     return resolve(process.env.INIT_CWD ?? process.cwd(), arg);
   }
   const superproject = execFileSync(
@@ -51,7 +51,7 @@ if (!existsSync(target) || !statSync(target).isDirectory()) {
   fail(`ディレクトリがありません: ${target}`);
 }
 if (resolve(target) === harnessRoot) {
-  fail("harness 自身は対象にできません");
+  fail("Harness 自身は対象にできません");
 }
 
 let changed = 0;
@@ -69,5 +69,5 @@ for (const file of listFiles(source)) {
 }
 
 if (changed === 0) {
-  console.log("変更なし: .github/ のテンプレートは harness と同じです");
+  console.log("変更なし: .github/ のテンプレートは Harness と同じです");
 }

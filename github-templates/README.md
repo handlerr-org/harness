@@ -11,7 +11,7 @@ GitHub はテンプレートを各リポジトリの `.github/` からしか読�
 - `templates/` にあるファイルだけを追加・上書きする。`.github/` のそれ以外のファイル（ワークフローなど）には触れない。
 - Issue テンプレートは、`labels` に書いたラベルを自動で付ける。対象リポジトリに同じ名前のラベルを作っておく。
 - `dependabot.yml` は各プロダクトがほかの依存関係の設定も書くファイルなので、ここには置かない。
-- harness を更新してテンプレートが変わったら、その PR のブランチで `make github-templates` を実行し、`.github/` の差分も同じ PR に含める。Dependabot はテンプレートをコピーしない。
+- Harness を更新してテンプレートが変わったら、その PR のブランチで `make github-templates` を実行し、`.github/` の差分も同じ PR に含める。Dependabot はテンプレートをコピーしない。
 
 ## Issue と PR の紐付け
 

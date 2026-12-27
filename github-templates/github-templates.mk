@@ -1,4 +1,4 @@
-# harness の Issue / PR テンプレートを .github/ にコピーする。
+# Harness の Issue / PR テンプレートを .github/ にコピーする。
 # 各プロダクトの Makefile から include して `make github-templates` で実行する。使い方は同じディレクトリの README.md を見る。
 HARNESS_DIR ?= harness
 

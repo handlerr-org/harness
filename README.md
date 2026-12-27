@@ -1,4 +1,4 @@
-# harness
+# Harness
 
 複数のプロダクトで共通に使う開発基盤。使うプロダクトに git submodule として入れる。
 
@@ -14,8 +14,8 @@
 | -------------------------------- | ------------------------------------ |
 | プロダクトへの入れ方・更新の仕方 | この README の「プロダクトで使う」   |
 | 各ディレクトリの使い方           | そのディレクトリの `README.md`       |
-| harness の開発の仕方             | この README の「harness を開発する」 |
-| harness を直すときに守ること     | `AGENTS.md`                          |
+| Harness の開発の仕方             | この README の「Harness を開発する」 |
+| Harness を直すときに守ること     | `AGENTS.md`                          |
 
 ## プロダクトで使う
 
@@ -25,14 +25,14 @@
 
 ```sh
 git submodule add git@github.com:handlerr-org/harness.git harness
-git commit -m "chore: harness を submodule として追加"
+git commit -m "chore: Harness を submodule として追加"
 ```
 
 ほかの人は、clone するときに `git clone --recurse-submodules` を使う。clone 済みなら `git submodule update --init` を実行する。
 
-### 2. CI で harness も取得する
+### 2. CI で Harness も取得する
 
-checkout に `submodules: true` を足す。harness は Public なので、トークンは要らない。
+checkout に `submodules: true` を足す。Harness は Public なので、トークンは要らない。
 
 ```yaml
 - uses: actions/checkout@v4
@@ -40,11 +40,11 @@ checkout に `submodules: true` を足す。harness は Public なので、ト�
     submodules: true
 ```
 
-harness のスクリプトを使うジョブでは、Node.js と pnpm も用意する。
+Harness のスクリプトを使うジョブでは、Node.js と pnpm も用意する。
 
 ### 3. 更新 PR を Dependabot で受け取る
 
-submodule は特定のコミットに固定される。harness の `main` が進んだら Dependabot が更新 PR を出すように、プロダクトの `.github/dependabot.yml` に次を足す（すでにあれば `updates` に追加する）。
+submodule は特定のコミットに固定される。Harness の `main` が進んだら Dependabot が更新 PR を出すように、プロダクトの `.github/dependabot.yml` に次を足す（すでにあれば `updates` に追加する）。
 
 ```yaml
 version: 2
@@ -61,15 +61,15 @@ updates:
 
 使い方は目的ごとのディレクトリの `README.md` に書いてある。スクリプトを使う場合の共通事項:
 
-- Node.js と pnpm が要る。版は harness の `package.json`（`engines`・`packageManager`）に従う。
-- harness で `pnpm install` をする必要はない。
+- Node.js と pnpm が要る。版は Harness の `package.json`（`engines`・`packageManager`）に従う。
+- Harness で `pnpm install` をする必要はない。
 - プロダクトの `Makefile` から、目的のディレクトリにある Makefile 断片を `include` して使う。断片を使わずに `pnpm --dir harness <スクリプト名>` で直接呼んでもよい（スクリプト名は `package.json` の `scripts`）。
 
-## harness を開発する
+## Harness を開発する
 
 ### 準備
 
-harness で `pnpm install` を実行する。husky のフックも有効になる。
+Harness で `pnpm install` を実行する。husky のフックも有効になる。
 
 ### 変更を取り込む
 
@@ -90,4 +90,4 @@ harness で `pnpm install` を実行する。husky のフックも有効にな�
 
 ### スクリプトの作り
 
-各目的のスクリプトは TypeScript で書き、ビルドせずに Node.js で実行する。Node.js の標準モジュールだけを使うので、各プロダクトは harness で `pnpm install` をしなくてよい。devDependencies（`typescript` など）は、harness を開発するときの整形・lint・型チェックのためだけに入れている。
+各目的のスクリプトは TypeScript で書き、ビルドせずに Node.js で実行する。Node.js の標準モジュールだけを使うので、各プロダクトは Harness で `pnpm install` をしなくてよい。devDependencies（`typescript` など）は、Harness を開発するときの整形・lint・型チェックのためだけに入れている。
