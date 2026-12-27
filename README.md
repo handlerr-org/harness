@@ -64,9 +64,24 @@ harness は Public なので、トークンは要らない。
 
 ### 更新する
 
+submodule は特定のコミットに固定される。最新の harness への追従は Dependabot に任せ、harness の `main` が進んだら更新 PR を自動で受け取る。CI が通るのを確かめてからマージする。
+
+各プロダクトの `.github/dependabot.yml` に次を足す。すでに `dependabot.yml` があれば、`updates` に項目を追加する。
+
+```yaml
+version: 2
+updates:
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "daily"
+```
+
+`dependabot.yml` は各プロダクトがほかの依存関係の設定も書くファイルなので、テンプレートとしてはコピーしない。
+
+手で今すぐ上げるときは次を実行し、PR で取り込む。
+
 ```sh
 git submodule update --remote harness
 git commit -am "chore: harness を更新"
 ```
-
-更新はプロダクトごとに PR で取り込む。
