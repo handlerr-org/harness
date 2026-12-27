@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# harness の github/ にある Issue / PR テンプレートを、対象リポジトリの .github/ にコピーする。
+# github-templates/templates/ にある Issue / PR テンプレートを、対象リポジトリの .github/ にコピーする。
 # 使い方: sync-github-templates.sh [<対象リポジトリのパス>]
 #   パスを省略すると、harness を submodule として入れているリポジトリを対象にする。
 # 対象の .github/ にある、harness が管理しないファイルには触れない。bash 3.2 互換。
 set -eu
 
 HARNESS_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SOURCE="$HARNESS_ROOT/github"
+SOURCE="$(cd "$(dirname "$0")" && pwd)/templates"
 
 if [ "$#" -ge 1 ]; then
   TARGET="$1"

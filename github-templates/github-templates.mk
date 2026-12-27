@@ -4,4 +4,4 @@ HARNESS_DIR ?= harness
 
 .PHONY: github-templates
 github-templates:
-	$(HARNESS_DIR)/scripts/sync-github-templates.sh .
+	$(HARNESS_DIR)/github-templates/sync.sh .

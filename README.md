@@ -4,7 +4,9 @@ Handlerr の各プロダクトで共通に使う開発基盤。各プロダク�
 
 ## 構成
 
-ルート直下に、テーマごとのハーネスを置く。ハーネスは特定の AI エージェント（Claude Code、Codex、Cursor など）に依らない Markdown で書き、人が読んでも分かるようにする。中身はこれから作る。
+ルート直下に、目的ごとのディレクトリを置く。その目的で使うスクリプトや Makefile 断片も同じディレクトリに置き、`scripts/` のような種類ごとのディレクトリは作らない。
+
+ハーネスは特定の AI エージェント（Claude Code、Codex、Cursor など）に依らない Markdown で書き、人が読んでも分かるようにする。中身はこれから作る。
 
 ```
 .
@@ -26,9 +28,7 @@ Handlerr の各プロダクトで共通に使う開発基盤。各プロダク�
 │   └── flutter/           Flutter
 ├── cicd/                  CI/CD
 ├── monitoring/            監視
-├── github/                Issue / PR テンプレートの原本（各プロダクトの .github/ にコピーする）
-├── scripts/               共通スクリプト（Makefile・CI から呼ぶ）
-└── make/                  共通の Makefile 断片（各プロダクトの Makefile から include）
+└── github-templates/      Issue / PR テンプレート（各プロダクトの .github/ にコピーする）
 ```
 
 各プロダクトの AI エージェントにどう読み込ませるか（`CLAUDE.md`・`AGENTS.md` からの参照、symlink など）は、最初のプロダクトで試して決める。
@@ -47,10 +47,10 @@ clone するときは `git clone --recurse-submodules` を使う。clone 済み�
 ### Makefile から使う
 
 ```make
-include harness/make/<name>.mk
+include harness/<目的>/<name>.mk
 
 lint:
-	harness/scripts/<name>.sh
+	harness/<目的>/<name>.sh
 ```
 
 ### CI で取得する
@@ -65,10 +65,10 @@ harness は Public なので、トークンは要らない。
 
 ### Issue / PR テンプレートを入れる
 
-GitHub はテンプレートを各リポジトリの `.github/` からしか読まない（submodule の中や symlink の先は読まない）。そのため `github/` の原本を `.github/` にコピーして使う。
+GitHub はテンプレートを各リポジトリの `.github/` からしか読まない（submodule の中や symlink の先は読まない）。そのため `github-templates/templates/` の原本を `.github/` にコピーして使う。
 
 ```make
-include harness/make/github-templates.mk
+include harness/github-templates/github-templates.mk
 ```
 
 ```sh
