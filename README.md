@@ -1,1 +1,72 @@
 # harness
+
+Handlerr の各プロダクトで共通に使う開発基盤。各プロダクトに git submodule として入れて使う。
+
+## 構成
+
+ルート直下に、テーマごとのハーネスを置く。ハーネスは特定の AI エージェント（Claude Code、Codex、Cursor など）に依らない Markdown で書き、人が読んでも分かるようにする。中身はこれから作る。
+
+```
+.
+├── needs-vs-requirements/ 要求と要件の違い
+├── requirements/          要件定義
+├── authentication/        認証機能の作り方
+├── authorization/         認可機能の作り方
+├── typescript/            TypeScript
+├── nextjs/                Next.js
+│   ├── react/             React
+│   └── tailwind/          Tailwind CSS
+├── api/                   API
+│   ├── hono/              Hono
+│   └── prisma/            Prisma
+├── infra/                 インフラ（IaC）
+│   └── architecture/      アーキテクチャ
+├── mobile/                モバイル
+│   ├── react-native/      React Native
+│   └── flutter/           Flutter
+├── cicd/                  CI/CD
+├── monitoring/            監視
+├── scripts/               共通スクリプト（Makefile・CI から呼ぶ）
+└── make/                  共通の Makefile 断片（各プロダクトの Makefile から include）
+```
+
+各プロダクトの AI エージェントにどう読み込ませるか（`CLAUDE.md`・`AGENTS.md` からの参照、symlink など）は、最初のプロダクトで試して決める。
+
+## プロダクトへの入れ方
+
+### submodule を追加する
+
+```sh
+git submodule add git@github.com:handlerr-org/harness.git harness
+git commit -m "chore: harness を submodule として追加"
+```
+
+clone するときは `git clone --recurse-submodules` を使う。clone 済みなら `git submodule update --init` を実行する。
+
+### Makefile から使う
+
+```make
+include harness/make/<name>.mk
+
+lint:
+	harness/scripts/<name>.sh
+```
+
+### CI で取得する
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    submodules: true
+```
+
+harness は Public なので、トークンは要らない。
+
+### 更新する
+
+```sh
+git submodule update --remote harness
+git commit -am "chore: harness を更新"
+```
+
+更新はプロダクトごとに PR で取り込む。
