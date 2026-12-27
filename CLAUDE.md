@@ -7,7 +7,7 @@
 - デフォルトブランチは `main`。作業ブランチは最新の `main` から切る。`main` へは直接 push できない。
 - 変更は PR で取り込み、スカッシュマージする。
 - コミットメッセージ・PR のタイトルと本文は日本語で書く。
-- Issue は作らない。変更は PR だけで取り込み、なぜやるのかと変更内容を PR 本文に書く。
+- Issue は作らない。変更は PR だけで取り込み、PR 本文は `.github/pull_request_template.md` に沿って書く。
 - 目的ごとにディレクトリを分ける。その目的で使うスクリプトや Makefile 断片も同じディレクトリに置き、`scripts/`・`make/` のような種類ごとのディレクトリは作らない。
 - スクリプトは TypeScript で書き、`package.json` の `scripts` に `<目的>:<動作>` の名前で登録して pnpm で実行する。ビルドせず Node.js（版は `package.json` の `engines`）でそのまま実行できる書き方（型注釈を消すだけで動く構文）にする。
 - 各プロダクトが harness で `pnpm install` をしなくても動くよう、スクリプトは Node.js の標準モジュールだけを使う。`typescript` などの devDependencies は型チェック（`pnpm typecheck`）のためだけに入れる。
