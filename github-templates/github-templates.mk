@@ -1,5 +1,5 @@
 # harness の Issue / PR テンプレートを .github/ にコピーする。
-# 各プロダクトの Makefile から include して `make github-templates` で実行する。Node.js 24 以上と pnpm が要る。
+# 各プロダクトの Makefile から include して `make github-templates` で実行する。使い方は同じディレクトリの README.md を見る。
 HARNESS_DIR ?= harness
 
 .PHONY: github-templates
