@@ -1,23 +1,9 @@
-name: typescript
+name: ci
 
 on:
   pull_request:
-    paths:
-      - "**/*.ts"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "tsconfig.json"
-      - ".oxfmtrc.json"
-      - ".github/workflows/typescript.yml"
   push:
     branches: [main]
-    paths:
-      - "**/*.ts"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "tsconfig.json"
-      - ".oxfmtrc.json"
-      - ".github/workflows/typescript.yml"
 
 permissions:
   contents: read
@@ -33,7 +19,7 @@ jobs:
           node-version-file: package.json
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm format "**/*.ts"
+      - run: pnpm format
       - name: フォーマットされていないファイルがないか確かめる
         run: git diff --exit-code
 
