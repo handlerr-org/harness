@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "github-templates:sync": "node github-templates/sync.ts",
-    "typecheck": "tsc",
     "format": "oxfmt",
+    "markdown:format": "oxfmt \"**/*.md\"",
+    "typescript:format": "oxfmt \"**/*.ts\"",
     "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc",
     "prepare": "husky"
   },
   "devDependencies": {
