@@ -1,5 +1,6 @@
-# コミットするファイルを oxfmt で整形し、整形結果もコミットに含める。
+# コミットするファイルを oxfmt で整形して整形結果もコミットに含め、oxlint で確かめる。
 files=$(git diff --cached --name-only --diff-filter=ACMR)
 [ -z "$files" ] && exit 0
 echo "$files" | xargs pnpm exec oxfmt --no-error-on-unmatched-pattern
 echo "$files" | xargs git add
+pnpm lint

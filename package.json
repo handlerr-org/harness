@@ -7,7 +7,7 @@
     "github-templates:sync": "node github-templates/sync.ts",
     "typecheck": "tsc",
     "format": "oxfmt",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "prepare": "husky"
   },
   "devDependencies": {
