@@ -18,6 +18,7 @@ body:
       label: やること
       value: |
         - [ ] 
+        - [ ] 本番で確認する
     validations:
       required: true
   - type: textarea

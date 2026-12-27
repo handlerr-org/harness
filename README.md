@@ -75,7 +75,9 @@ include harness/make/github-templates.mk
 make github-templates
 ```
 
-`.github/` のうち harness が管理するファイル（`ISSUE_TEMPLATE/` の各テンプレートと `pull_request_template.md`）だけを追加・上書きする。ワークフローなど、それ以外のファイルには触れない。コピーしたら差分を PR で取り込む。Issue テンプレートは種別ラベル（`feature` / `bug` / `improvement` / `chore`）を自動で付けるので、対象リポジトリに同じ名前のラベルを作っておく。
+`.github/` のうち harness が管理するファイル（`ISSUE_TEMPLATE/` の各テンプレートと `pull_request_template.md`）だけを追加・上書きする。ワークフローなど、それ以外のファイルには触れない。コピーしたら差分を PR で取り込む。
+
+PR テンプレートは 1 番上に `Refs #<Issue 番号>` を書く形にしている。`Fixes` などのキーワードはデフォルトブランチ（`develop`）へのマージで Issue を閉じてしまうため使わない。Issue は本番で確認してから手で閉じる。そのため `feature` / `bug` / `improvement` の Issue テンプレートは、「やること」に `本番で確認する` を最初から入れている。Issue テンプレートは種別ラベル（`feature` / `bug` / `improvement` / `chore`）を自動で付けるので、対象リポジトリに同じ名前のラベルを作っておく。
 
 ### 更新する
 

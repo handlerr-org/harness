@@ -1,4 +1,5 @@
-Fixes #
+Refs #
+<!-- Issue 番号。Fixes などのキーワードは使わない（develop へのマージで Issue が閉じてしまう）。Issue は本番で確認してから手で閉じる。 -->
 
 ## 概要
 

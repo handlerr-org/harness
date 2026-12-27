@@ -23,6 +23,7 @@ body:
       label: やること
       value: |
         - [ ] 
+        - [ ] 本番で確認する
   - type: textarea
     id: notes
     attributes:

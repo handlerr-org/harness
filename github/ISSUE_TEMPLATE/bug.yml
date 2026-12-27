@@ -26,6 +26,15 @@ body:
     validations:
       required: true
   - type: textarea
+    id: tasks
+    attributes:
+      label: やること
+      value: |
+        - [ ] 
+        - [ ] 本番で確認する
+    validations:
+      required: true
+  - type: textarea
     id: environment
     attributes:
       label: 環境
