@@ -4,13 +4,13 @@
   "description": "各プロダクトで共通に使う開発ハーネスとスクリプト",
   "type": "module",
   "scripts": {
-    "github-templates:sync": "node github-templates/sync.ts",
     "format": "oxfmt",
-    "markdown:format": "oxfmt \"**/*.md\"",
-    "typescript:format": "oxfmt \"**/*.ts\"",
+    "github-templates:sync": "node github-templates/sync.ts",
     "lint": "oxlint --deny-warnings",
+    "markdown:format": "oxfmt \"**/*.md\"",
+    "prepare": "husky",
     "typecheck": "tsc",
-    "prepare": "husky"
+    "typescript:format": "oxfmt \"**/*.ts\""
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
