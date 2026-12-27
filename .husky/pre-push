@@ -1,0 +1,7 @@
+# push するコミットが整形済みかを確かめる。整形されていなければ止める。
+pnpm format
+if ! git diff --quiet; then
+  echo "整形されていないファイルがあります。整形結果をコミットしてから push してください。" >&2
+  git diff --name-only >&2
+  exit 1
+fi

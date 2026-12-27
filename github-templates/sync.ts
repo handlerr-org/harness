@@ -21,11 +21,18 @@ function findTarget(arg: string | undefined): string {
     // pnpm run は harness に移動してから実行するので、相対パスは呼び出し元の場所から解決する。
     return resolve(process.env.INIT_CWD ?? process.cwd(), arg);
   }
-  const superproject = execFileSync("git", ["-C", harnessRoot, "rev-parse", "--show-superproject-working-tree"], {
-    encoding: "utf8",
-  }).trim();
+  const superproject = execFileSync(
+    "git",
+    ["-C", harnessRoot, "rev-parse", "--show-superproject-working-tree"],
+    {
+      encoding: "utf8",
+    },
+  ).trim();
   if (!superproject) {
-    fail("対象リポジトリのパスを指定してください: pnpm github-templates:sync <対象リポジトリのパス>", 2);
+    fail(
+      "対象リポジトリのパスを指定してください: pnpm github-templates:sync <対象リポジトリのパス>",
+      2,
+    );
   }
   return superproject;
 }

@@ -1,4 +1,4 @@
-name: markdown
+name: ci
 
 on:
   pull_request:
@@ -19,6 +19,18 @@ jobs:
           node-version-file: package.json
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm markdown:format
+      - run: pnpm format
       - name: 整形されていないファイルがないか確かめる
         run: git diff --exit-code
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint

@@ -9,11 +9,11 @@
 - コミットメッセージ・PR のタイトルと本文は日本語で書く。
 - Issue は作らない。変更は PR だけで取り込み、PR 本文は `.github/pull_request_template.md` に沿って書く。
 - 目的ごとにディレクトリを分ける。その目的で使うスクリプトや Makefile 断片も同じディレクトリに置き、`scripts/`・`make/` のような種類ごとのディレクトリは作らない。
-- スクリプトは TypeScript で書き、`package.json` の `scripts` に `<目的>:<動作>` の名前で登録して pnpm で実行する。ビルドせず Node.js（版は `package.json` の `engines`）でそのまま実行できる書き方（型注釈を消すだけで動く構文）にする。
+- 各目的のスクリプトは TypeScript で書き、`package.json` の `scripts` に `<目的>:<動作>` の名前で登録して pnpm で実行する。ビルドせず Node.js（版は `package.json` の `engines`）でそのまま実行できる書き方（型注釈を消すだけで動く構文）にする。
 - 各プロダクトが harness で `pnpm install` をしなくても動くよう、スクリプトは Node.js の標準モジュールだけを使う。`typescript` などの devDependencies は型チェック（`pnpm typecheck`）のためだけに入れる。
 - ハーネスは特定の AI エージェント（Claude Code、Codex、Cursor など）に依らない Markdown で書き、人が読んでも分かるようにする。ツール固有の設定や書式を前提にしない。
 - 使い方は、その目的のディレクトリの `README.md` に書く。ルートの `README.md` には各プロダクトへの入れ方だけを書き、ディレクトリの一覧は書かない。
 - README には、ファイルを見れば分かること（ファイル名の一覧、版、スクリプト名、ラベル名など）を書き写さない。どのファイルを見ればよいかを書く。
-- Markdown は Prettier で整形する（`pnpm markdown:format`）。CI（`.github/workflows/markdown.yml`）でも整形し、差分が出たら失敗する。
+- 整形は oxfmt（`pnpm format`）、lint は oxlint（`pnpm lint`）で行う。CI（`.github/workflows/ci.yml`）は整形して差分が出たら失敗し、lint で問題があれば失敗する。CI ではファイルを直さない。手元では husky のフックで整形する（pre-commit でコミットするファイルを整形してコミットに含め、pre-push で整形されていないファイルがあれば止める）。フックは `pnpm install` で有効になる。
 - このリポジトリは Public。秘密情報や、外に出せない社内情報を置かない。
 - 各プロダクトは submodule の版を固定して使う。スクリプトの引数や出力を変えるときは、使っているプロダクトが壊れないようにする。
