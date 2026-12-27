@@ -2,11 +2,11 @@
 
 Handlerr の各プロダクトで共通に使う開発基盤。各プロダクトに git submodule として入れて使う。
 
+この README は各プロダクトでの使い方を書く。harness を直すときのルールは `CLAUDE.md` に書く。
+
 ## 構成
 
-ルート直下に、目的ごとのディレクトリを置く。その目的で使うスクリプトや Makefile 断片も同じディレクトリに置き、`scripts/` のような種類ごとのディレクトリは作らない。
-
-ハーネスは特定の AI エージェント（Claude Code、Codex、Cursor など）に依らない Markdown で書き、人が読んでも分かるようにする。中身はこれから作る。
+ルート直下に目的ごとのディレクトリがある。中身はこれから作る。
 
 ```
 .
@@ -46,7 +46,7 @@ clone するときは `git clone --recurse-submodules` を使う。clone 済み�
 
 ### スクリプトを使う
 
-スクリプトは TypeScript で書き、harness の `package.json` に `<目的>:<動作>` の名前で登録してある。Node.js 24 以上と pnpm が要る。Node.js の標準モジュールだけを使うので、harness で `pnpm install` をしなくても動く。
+Node.js 24 以上と pnpm が要る。harness で `pnpm install` をする必要はない。
 
 各プロダクトの `Makefile` からは、目的ごとの断片を `include` して使う。
 
