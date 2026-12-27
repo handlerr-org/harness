@@ -44,13 +44,20 @@ git commit -m "chore: harness を submodule として追加"
 
 clone するときは `git clone --recurse-submodules` を使う。clone 済みなら `git submodule update --init` を実行する。
 
-### Makefile から使う
+### スクリプトを使う
+
+スクリプトは TypeScript で書き、harness の `package.json` に `<目的>:<動作>` の名前で登録してある。Node.js 24 以上と pnpm が要る。Node.js の標準モジュールだけを使うので、harness で `pnpm install` をしなくても動く。
+
+各プロダクトの `Makefile` からは、目的ごとの断片を `include` して使う。
 
 ```make
-include harness/<目的>/<name>.mk
+include harness/<目的>/<目的>.mk
+```
 
-lint:
-	harness/<目的>/<name>.sh
+断片を使わずに直接呼ぶこともできる。相対パスは呼び出した場所から解決する。
+
+```sh
+pnpm --dir harness <目的>:<動作> [引数]
 ```
 
 ### CI で取得する
@@ -61,7 +68,7 @@ lint:
     submodules: true
 ```
 
-harness は Public なので、トークンは要らない。
+harness は Public なので、トークンは要らない。スクリプトを使うジョブでは、Node.js と pnpm も用意する（`actions/setup-node`、`pnpm/action-setup`）。
 
 ### Issue / PR テンプレートを入れる
 
@@ -73,6 +80,7 @@ include harness/github-templates/github-templates.mk
 
 ```sh
 make github-templates
+# 断片を使わないとき: pnpm --dir harness github-templates:sync .
 ```
 
 `.github/` のうち harness が管理するファイル（`ISSUE_TEMPLATE/` の各テンプレートと `pull_request_template.md`）だけを追加・上書きする。ワークフローなど、それ以外のファイルには触れない。コピーしたら差分を PR で取り込む。
