@@ -33,7 +33,7 @@ Harness で `pnpm install` を実行する。husky のフックも有効にな�
 
 - 各プロダクトへの入れ方はルートの `README.md`、各ディレクトリの使い方はそのディレクトリの `README.md`、変更の手順と守ることはこの `CONTRIBUTING.md` に書く。
 - README には、ファイルを見れば分かること（ディレクトリやファイルの一覧、版、スクリプト名、ラベル名など）を書き写さない。どのファイルを見ればよいかを書く。
-- `AGENTS.md` はこのファイルへの、`CLAUDE.md` は `AGENTS.md` へのシンボリックリンクにしておく（`CLAUDE.md` → `AGENTS.md` → `CONTRIBUTING.md`）。AI エージェントが起動時にこのファイルを読み込むようにするため。
+- `AGENTS.md` はこのファイルへのシンボリックリンクにし、`CLAUDE.md` は `@AGENTS.md` で `AGENTS.md` を取り込むだけにする（`CLAUDE.md` → `AGENTS.md` → `CONTRIBUTING.md`）。AI エージェントが起動時にこのファイルを読み込むようにするため。
 
 ## 整形・lint・型チェック
 
