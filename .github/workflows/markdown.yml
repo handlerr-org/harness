@@ -28,5 +28,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm markdown:format
-      - name: 整形されていないファイルがないか確かめる
+      - name: フォーマットされていないファイルがないか確かめる
         run: git diff --exit-code
