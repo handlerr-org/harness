@@ -1,0 +1,29 @@
+name: 改善
+description: 既存の機能やコードを良くする
+labels: ["improvement"]
+body:
+  - type: markdown
+    attributes:
+      value: タイトルは、それだけで何をするか分かるように書く（例:「一覧画面の読み込みを速くする」）。
+  - type: textarea
+    id: current
+    attributes:
+      label: 今の問題
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: どう良くするか
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: やること
+      value: |
+        - [ ] 
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足

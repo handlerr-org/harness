@@ -1,0 +1,37 @@
+name: バグ
+description: 期待どおりに動かないものを直す
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: タイトルは、それだけで何が起きているか分かるように書く（例:「ログイン後に一覧が空になる」）。
+  - type: textarea
+    id: actual
+    attributes:
+      label: 起きていること
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      value: |
+        1. 
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する動き
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 環境
+      description: 端末、OS、ブラウザ、アプリのバージョン、環境（本番・ステージングなど）。
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: ログ、スクリーンショットなど。
