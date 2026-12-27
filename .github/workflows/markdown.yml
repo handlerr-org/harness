@@ -27,6 +27,6 @@ jobs:
           node-version-file: package.json
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm markdown:format
+      - run: pnpm format "**/*.md"
       - name: フォーマットされていないファイルがないか確かめる
         run: git diff --exit-code

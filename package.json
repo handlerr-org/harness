@@ -7,10 +7,8 @@
     "format": "oxfmt",
     "github-templates:sync": "node github-templates/sync.ts",
     "lint": "oxlint --deny-warnings",
-    "markdown:format": "oxfmt \"**/*.md\"",
     "prepare": "husky",
-    "typecheck": "tsc",
-    "typescript:format": "oxfmt \"**/*.ts\""
+    "typecheck": "tsc"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

@@ -33,7 +33,7 @@ jobs:
           node-version-file: package.json
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typescript:format
+      - run: pnpm format "**/*.ts"
       - name: フォーマットされていないファイルがないか確かめる
         run: git diff --exit-code
 
