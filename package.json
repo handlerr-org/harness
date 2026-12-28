@@ -1,0 +1,24 @@
+{
+  "name": "harness",
+  "private": true,
+  "description": "各プロダクトで共通に使う開発ハーネスとスクリプト",
+  "type": "module",
+  "scripts": {
+    "format": "oxfmt",
+    "github-templates:sync": "node github-templates/sync.ts",
+    "lint": "oxlint --deny-warnings",
+    "prepare": "husky",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "husky": "^9.1.7",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.30.2"
+}

@@ -1,0 +1,9 @@
+# push するコミットがフォーマット済みで、lint と型チェックに通るかを確かめる。どれかがだめなら止める。
+pnpm format
+if ! git diff --quiet; then
+  echo "フォーマットされていないファイルがあります。フォーマットした結果をコミットしてから push してください。" >&2
+  git diff --name-only >&2
+  exit 1
+fi
+pnpm lint
+pnpm typecheck

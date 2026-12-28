@@ -1,0 +1,33 @@
+name: Feature
+description: 新しい機能を追加する
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: タイトルは、それだけで何をするか分かるように書く（例:「ログイン画面を作る」「CSV でエクスポートできるようにする」）。
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: なぜこの機能が要るか。誰のどんな困りごとを解決するか。
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: やること
+      value: |
+        - [ ] 
+        - [ ] 本番で確認する
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      description: どうなったら終わりか。
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 参考資料、決まっていないことなど。

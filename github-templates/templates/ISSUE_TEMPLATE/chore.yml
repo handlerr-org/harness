@@ -1,0 +1,21 @@
+name: Chore
+description: 設定・ドキュメント・依存関係の更新など
+labels: ["chore"]
+body:
+  - type: markdown
+    attributes:
+      value: タイトルは、それだけで何をするか分かるように書く（例:「CI を設定する」「README にセットアップ手順を書く」）。
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: やること
+      value: |
+        - [ ] 
+    validations:
+      required: true
