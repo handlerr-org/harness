@@ -63,6 +63,7 @@ updates:
 次の作業の前に、Harness のドキュメントを読んで従う。このリポジトリ固有のルールがある場合は、このファイルに書いたほうを優先する。
 
 - 何を作るかを決める: `harness/needs-vs-requirements/README.md`
+- Next.js のコードを書く: `harness/nextjs/README.md`
 ```
 
 スクリプトを使う場合の共通事項:
