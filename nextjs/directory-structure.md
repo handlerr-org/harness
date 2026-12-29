@@ -31,13 +31,14 @@
 
 1 つの機能（`auth`・`billing`・`articles` など）に関わるものをまとめて置く。
 
-| 置くもの                        | ファイル      |
-| ------------------------------- | ------------- |
-| 画面の部品                      | `components/` |
-| データ取得（Server だけで動く） | `queries.ts`  |
-| 更新（Server Actions）          | `actions.ts`  |
-| 入力と出力のスキーマ（zod）     | `schema.ts`   |
-| その機能だけで使う処理          | `lib/`        |
+| 置くもの                        | ファイル        |
+| ------------------------------- | --------------- |
+| 画面のフック                    | `use-<画面>.ts` |
+| 画面の区画と部品                | `components/`   |
+| データ取得（Server だけで動く） | `queries.ts`    |
+| 更新（Server Actions）          | `actions.ts`    |
+| 入力と出力のスキーマ（zod）     | `schema.ts`     |
+| その機能だけで使う処理          | `lib/`          |
 
 - ファイルが少ないうちは分けなくてよい。増えたら上の名前で分ける。
 - サーバーだけで動くファイル（`queries.ts` など）の先頭には `import "server-only";` を書き、Client Component から読み込めないようにする。
@@ -54,9 +55,18 @@
 - React や Next.js に依らない処理（日付・金額のフォーマット、`cn()` など）と、DB や外部 API のクライアントを置く。
 - 外部クライアントは 1 つのファイルで作り、ほかの場所では作らない。
 
+画面のフック・区画・部品の分け方は [React の書き方](react/guide.md#画面の分け方) に書いてある。
+
 ## 名前の付け方
 
-- ディレクトリとファイルは kebab-case（`user-menu.tsx`）。
+- ディレクトリとファイルは kebab-case（`user-menu.tsx`）。フックのファイルは `use-` で始め、中のフックの名前と対応させる（`use-user-menu.ts` に `useUserMenu`）。
 - コンポーネントは PascalCase（`UserMenu`）、それ以外の関数と変数は camelCase。
-- テストは対象と同じ場所に `*.test.ts(x)` で置く。E2E だけ `tests/e2e/` に置く。
+- テストは対象のファイル名に `.test` を付けて同じ場所に置く（`use-user-menu.test.ts`）。E2E だけ `tests/e2e/` に置く。詳しくは [テスト](testing.md)。
 - パスは `@/` から書き（`@/features/auth/actions`）、`../` で 2 階層以上さかのぼらない。
+
+名前を自分で決められないファイルは、決められた名前のまま使う。
+
+- Next.js が名前を決めているファイル（`page.tsx`・`layout.tsx`・`proxy.ts` など）
+- 自動で生成されるコード
+- shadcn/ui の CLI で追加した `src/components/ui/` のファイル
+- フォントなど、配布元の名前のまま置く静的ファイル

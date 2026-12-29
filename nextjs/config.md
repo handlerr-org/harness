@@ -56,13 +56,14 @@ export default nextConfig;
 
 ## テスト
 
-| 種類     | ツール     | 対象                                                       |
-| -------- | ---------- | ---------------------------------------------------------- |
-| ユニット | Vitest     | `lib/`・`schema.ts`・`actions.ts` の処理、Client Component |
-| E2E      | Playwright | 主要な画面の流れ（ログイン、購入など）                     |
+ユニットテストは Vitest、E2E は Playwright を使う。置き場所と書き方は [テスト](testing.md) に書いてある。
 
-- async な Server Component はユニットテストせず、E2E で確かめる。
-- バグを直すときは、先にそのバグを再現するテストを書く。
+## フォームとクライアントでの取得
+
+- フォームは React Hook Form と `@hookform/resolvers` の zod リゾルバーを使う。shadcn/ui の `Form` 部品と組み合わせる。
+- クライアントでの取得は SWR を使う。
+
+使い方は [React の書き方](react/guide.md) に書いてある。
 
 ## i18n
 
