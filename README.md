@@ -55,18 +55,7 @@ updates:
 
 ### 4. 使いたい目的のディレクトリを読む
 
-使い方は目的ごとのディレクトリの `README.md` に書いてある。
-
-ハーネスを使う場合は、プロダクトの `AGENTS.md`（なければ `README.md`）に、いつどれを読むかを書く。人も AI エージェントも作業前に読むようにするため。例:
-
-```md
-次の作業の前に、Harness のドキュメントを読んで従う。このリポジトリ固有のルールがある場合は、このファイルに書いたほうを優先する。
-
-- 何を作るかを決める: `harness/needs-vs-requirements/README.md`
-- Next.js のコードを書く: `harness/nextjs/README.md`
-```
-
-スクリプトを使う場合の共通事項:
+使い方は目的ごとのディレクトリの `README.md` に書いてある。スクリプトを使う場合の共通事項:
 
 - Node.js と pnpm が要る。版は Harness の `package.json`（`engines`・`packageManager`）に従う。
 - Harness で `pnpm install` をする必要はない。
