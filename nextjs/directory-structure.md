@@ -6,7 +6,7 @@
 .
 ├── openapi.yaml           # API の仕様（OpenAPI）
 ├── orval.config.ts        # API クライアントの生成の設定
-├── messages/              # 翻訳ファイル（言語ごとの JSON）
+├── messages/              # 翻訳ファイル（多言語にするときだけ）
 ├── public/                # そのまま配信する静的ファイル
 ├── src/
 │   ├── app/               # ルーティングだけ
@@ -19,7 +19,7 @@
 │   │   └── api/
 │   │       ├── fetcher.ts # API を呼ぶ共通の処理（ベース URL、認証、エラー）
 │   │       └── generated/ # Orval が生成した SWR フック・関数・型・zod スキーマ
-│   ├── i18n/              # next-intl の設定
+│   ├── i18n/              # next-intl の設定（多言語にするときだけ）
 │   ├── env.ts             # 環境変数の検証
 │   └── proxy.ts           # リクエストの前処理（必要なときだけ）
 └── tests/
@@ -29,7 +29,23 @@
 ## `src/app/`
 
 - ルーティングのファイル（`page.tsx`・`layout.tsx`・`loading.tsx`・`error.tsx`・`route.ts` など）だけを置く。
-- `page.tsx` は、パラメータを受け取って `features/` の部品を組み合わせるだけにする。データ取得や画面の中身は `features/` に書く。
+- `page.tsx` は、`features/` のページのコンポーネントを default として再 export する 1 行だけにする。データ取得や画面の中身は `features/` に書く。
+
+```tsx
+// src/app/articles/[slug]/page.tsx
+export { ArticlePage as default } from "@/features/articles/components/article-page";
+```
+
+```tsx
+// src/features/articles/components/article-page.tsx
+export async function ArticlePage({ params }: PageProps<"/articles/[slug]">) {
+  const { slug } = await params;
+  const article = await getArticle(slug);
+  return <ArticleScreen initialArticle={article} />;
+}
+```
+
+- `metadata` や `generateMetadata`・`generateStaticParams` も、同じように `features/` で書いて 1 行で再 export する（`export { generateMetadata } from "..."`）。
 - URL に出さないまとまりは Route Group（`(marketing)` など）で分ける。
 
 ## `src/features/<機能>/`
