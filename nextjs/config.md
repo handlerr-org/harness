@@ -54,6 +54,19 @@ export default nextConfig;
 - ブラウザに渡す値だけに `NEXT_PUBLIC_` を付ける。秘密の値に付けない。
 - 必要な変数は `.env.example` に値なしで並べる。`.env*.local` はコミットしない。
 
+## API
+
+API の仕様は OpenAPI（Swagger）で書き、API を呼ぶコードは Orval で生成する。仕様を正とし、画面と API の型を手で合わせないため。
+
+- 仕様はルートの `openapi.yaml` に置く。API を変えるときは、先に仕様を直す。
+- Orval の設定（`orval.config.ts`）では、次の 2 つを `src/lib/api/generated/` に生成する。
+  - `client: "swr"`: SWR のフック、サーバーから呼べる関数、型
+  - `client: "zod"`: リクエストとレスポンスの zod スキーマ
+- 実際の通信は `mutator` で `src/lib/api/fetcher.ts` に集める。ベース URL、認証のヘッダー、エラーの形をここでそろえる。
+- 生成したコードは手で直さず、コミットする。仕様を直したら生成し直し、同じコミットに含める。CI でも生成し直して差分が出ないことを確かめる。
+- 生成したコードはフォーマットと lint の対象から外す。
+- API の仕様は Swagger UI などで読めるようにしておく。
+
 ## テスト
 
 ユニットテストは Vitest、E2E は Playwright を使う。置き場所と書き方は [テスト](testing.md) に書いてある。
@@ -61,7 +74,7 @@ export default nextConfig;
 ## フォームとクライアントでの取得
 
 - フォームは React Hook Form と `@hookform/resolvers` の zod リゾルバーを使う。shadcn/ui の `Form` 部品と組み合わせる。
-- クライアントでの取得は SWR を使う。
+- クライアントでの取得と更新は SWR を使う。フックは Orval が生成したものを使う。
 
 使い方は [React の書き方](react/guide.md) に書いてある。
 

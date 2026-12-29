@@ -4,6 +4,8 @@
 
 ```txt
 .
+├── openapi.yaml           # API の仕様（OpenAPI）
+├── orval.config.ts        # API クライアントの生成の設定
 ├── messages/              # 翻訳ファイル（言語ごとの JSON）
 ├── public/                # そのまま配信する静的ファイル
 ├── src/
@@ -13,7 +15,10 @@
 │   ├── components/
 │   │   └── ui/            # shadcn/ui のプリミティブ
 │   ├── hooks/             # 機能をまたいで使う Client 用フック
-│   ├── lib/               # フレームワークに依らない処理と外部クライアント
+│   ├── lib/
+│   │   └── api/
+│   │       ├── fetcher.ts # API を呼ぶ共通の処理（ベース URL、認証、エラー）
+│   │       └── generated/ # Orval が生成した SWR フック・関数・型・zod スキーマ
 │   ├── i18n/              # next-intl の設定
 │   ├── env.ts             # 環境変数の検証
 │   └── proxy.ts           # リクエストの前処理（必要なときだけ）
@@ -31,17 +36,16 @@
 
 1 つの機能（`auth`・`billing`・`articles` など）に関わるものをまとめて置く。
 
-| 置くもの                        | ファイル        |
-| ------------------------------- | --------------- |
-| 画面のフック                    | `use-<画面>.ts` |
-| 画面の区画と部品                | `components/`   |
-| データ取得（Server だけで動く） | `queries.ts`    |
-| 更新（Server Actions）          | `actions.ts`    |
-| 入力と出力のスキーマ（zod）     | `schema.ts`     |
-| その機能だけで使う処理          | `lib/`          |
+| 置くもの                  | ファイル        |
+| ------------------------- | --------------- |
+| 画面のフック              | `use-<画面>.ts` |
+| 画面の区画と部品          | `components/`   |
+| フォームのスキーマ（zod） | `schema.ts`     |
+| その機能だけで使う処理    | `lib/`          |
 
 - ファイルが少ないうちは分けなくてよい。増えたら上の名前で分ける。
-- サーバーだけで動くファイル（`queries.ts` など）の先頭には `import "server-only";` を書き、Client Component から読み込めないようにする。
+- API を呼ぶ処理は `features/` に書かず、Orval が生成したものを使う（[設定・ツール](config.md#api)）。
+- サーバーだけで動くファイルの先頭には `import "server-only";` を書き、Client Component から読み込めないようにする。
 - 機能から別の機能の中身を直接 import しない。2 つ以上の機能で使うものは `components/`・`hooks/`・`lib/` に移す。
 
 ## `src/components/` と `src/hooks/`
@@ -52,8 +56,8 @@
 
 ## `src/lib/`
 
-- React や Next.js に依らない処理（日付・金額のフォーマット、`cn()` など）と、DB や外部 API のクライアントを置く。
-- 外部クライアントは 1 つのファイルで作り、ほかの場所では作らない。
+- React や Next.js に依らない処理（日付・金額のフォーマット、`cn()` など）と、外部のクライアントを置く。
+- API のクライアントは `lib/api/` に置く。`generated/` は Orval が作るので手で直さない。
 
 画面のフック・区画・部品の分け方は [React の書き方](react/guide.md#画面の分け方) に書いてある。
 
