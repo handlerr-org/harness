@@ -10,10 +10,10 @@ Next.js（App Router）で作るプロダクトに共通するルール。
 プロダクトの `AGENTS.md`（なければ `README.md`）に次を書き、人も AI エージェントも作業前に読むようにする。
 
 ```md
-Next.js の作り方は `harness/nextjs/README.md` に従う。このリポジトリ固有のルールがある場合は、このファイルに書いたほうを優先する。
+Next.js の作り方は `harness/nextjs/README.md` に従う。
 ```
 
-プロダクトごとに変えたいことは、Harness を書き換えずにプロダクトの `AGENTS.md` に書く。すべてのプロダクトで変えたほうがよいことなら、Harness に PR を出す。
+プロダクトに合わせてルールを変えるときは、ルートの [README](../README.md#5-プロダクトに合わせて変える) に従う。
 
 ## 読む順
 
