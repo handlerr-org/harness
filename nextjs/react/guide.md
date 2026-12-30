@@ -9,7 +9,7 @@
 ## サーバーでのデータ取得
 
 - 最初に表示するデータは、Server Component で、Orval が生成した関数を呼んで取得する。`fetch` を手で書かない。
-- 同じリクエストの中で同じ API を何度も呼んでよい（レイアウト・ページ・`generateMetadata` など）。`fetch` の GET は自動で 1 回にまとめられる。`fetch` を使わない取得（DB のクライアントなど）を何度も呼ぶときだけ、React の `cache()` で包む。
+- 同じリクエストの中で同じ API を何度も呼んでよい（レイアウト・ページ・`generateMetadata` など）。`fetch` の GET は自動で 1 回にまとめられる。`fetch` を使わない取得（Firebase の Admin SDK、`fs` でのファイルの読み込みなど）を何度も呼ぶときだけ、React の `cache()` で包む。
 - 独立した取得は `Promise.all` で並べて実行し、順番に待たない。
 - 取得した値は、必要な部分だけを props で Client Component に渡す。SWR の `fallbackData` に渡すと、クライアントで取り直すまでの表示に使える。
 
