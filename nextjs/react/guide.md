@@ -18,6 +18,7 @@
 
 - 遅い部分は `<Suspense>` で囲み、その部分だけ後から表示する。ページ全体を待たせない。
 - ルート単位の待ち状態は `loading.tsx`、失敗は `error.tsx`、見つからないときは `not-found.tsx`（`notFound()` で表示）を使う。
+- 待っている間は「読み込み中...」のような文字だけを表示しない。ローディングのコンポーネント（shadcn/ui の `Skeleton` や `Spinner` など）を表示する。`loading.tsx`、`<Suspense>` の `fallback`、SWR の `isLoading` の間のどれも同じ。
 
 ## キャッシュ
 
