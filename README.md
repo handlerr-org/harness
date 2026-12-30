@@ -60,3 +60,8 @@ updates:
 - Node.js と pnpm が要る。版は Harness の `package.json`（`engines`・`packageManager`）に従う。
 - Harness で `pnpm install` をする必要はない。
 - プロダクトの `Makefile` から、目的のディレクトリにある Makefile 断片を `include` して使う。断片を使わずに `pnpm --dir harness <スクリプト名>` で直接呼んでもよい（スクリプト名は `package.json` の `scripts`）。
+
+### 5. プロダクトに合わせて変える
+
+- プロダクトごとに変えたいことは、Harness を書き換えずにプロダクトの `AGENTS.md` に書く。Harness とプロダクトの `AGENTS.md` が食い違うときは、プロダクトのほうを優先する。
+- すべてのプロダクトで変えたほうがよいことなら、Harness に PR を出す。
