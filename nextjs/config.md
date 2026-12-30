@@ -62,7 +62,8 @@ API の仕様は OpenAPI（Swagger）で書き、API を呼ぶコードは Orval
 - Orval の設定（`orval.config.ts`）では、次の 2 つを `src/lib/api/generated/` に生成する。
   - `client: "swr"`: SWR のフック、サーバーから呼べる関数、型
   - `client: "zod"`: リクエストとレスポンスの zod スキーマ
-- 実際の通信は `mutator` で `src/lib/api/fetcher.ts` に集める。ベース URL、認証のヘッダー、エラーの形をここでそろえる。
+- 通信は `fetch` で行う（Orval の `httpClient: "fetch"`）。axios は使わない。Server Component で同じ取得が自動で 1 回にまとめられ、Next.js のキャッシュも効くため。依存も増えない。
+- 実際の通信は `mutator` で `src/lib/api/fetcher.ts` に集める。ベース URL、認証のヘッダー、エラーの形をここでそろえる。`response.ok` でないときは、そろえた形のエラーを投げる。タイムアウトは `AbortSignal.timeout()` で付ける。
 - 生成したコードは手で直さず、コミットする。仕様を直したら生成し直し、同じコミットに含める。CI でも生成し直して差分が出ないことを確かめる。
 - 生成したコードはフォーマットと lint の対象から外す。
 - API の仕様は Swagger UI などで読めるようにしておく。
