@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 ```
 
-- `cacheComponents`: キャッシュを `"use cache"` で明示する（[React の書き方](react/guide.md#キャッシュ)）。
+- `cacheComponents`: 知らないうちにキャッシュされるのを防ぐ。原則キャッシュしない（[React の書き方](react/guide.md#キャッシュ)）。
 - `reactCompiler`: メモ化をコンパイラに任せる。`babel-plugin-react-compiler` を devDependencies に入れる。
 - `typedRoutes`: `<Link href>` と `router.push` のパスを型で確かめる。
 - next-intl を使うときは `createNextIntlPlugin()` でこの設定を包む。
@@ -62,7 +62,7 @@ API の仕様は OpenAPI（Swagger）で書き、API を呼ぶコードは Orval
 - Orval の設定（`orval.config.ts`）では、次の 2 つを `src/lib/api/generated/` に生成する。
   - `client: "swr"`: SWR のフック、サーバーから呼べる関数、型
   - `client: "zod"`: リクエストとレスポンスの zod スキーマ
-- 通信は `fetch` で行う（Orval の `httpClient: "fetch"`）。axios は使わない。Server Component で同じ取得が自動で 1 回にまとめられ、Next.js のキャッシュも効くため。依存も増えない。
+- 通信は `fetch` で行う（Orval の `httpClient: "fetch"`）。axios は使わない。Server Component で同じ取得が自動で 1 回にまとめられるため。依存も増えない。
 - 実際の通信は `mutator` で `src/lib/api/fetcher.ts` に集める。ベース URL、認証のヘッダー、エラーの形をここでそろえる。`response.ok` でないときは、そろえた形のエラーを投げる。タイムアウトは `AbortSignal.timeout()` で付ける。
 - 生成したコードは手で直さず、コミットする。仕様を直したら生成し直し、同じコミットに含める。CI でも生成し直して差分が出ないことを確かめる。
 - 生成したコードはフォーマットと lint の対象から外す。
