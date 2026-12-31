@@ -1,4 +1,10 @@
-import { type Access, type RoleNames, accessToText } from "./roles.ts";
+import {
+  type Access,
+  type PathPrefixes,
+  type RoleNames,
+  accessToText,
+  assertPrefix,
+} from "./roles.ts";
 
 export type Api<Role extends string> = {
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
@@ -10,12 +16,13 @@ export type Api<Role extends string> = {
   access: Access<Role>;
 };
 
-/** プロダクトの役割を渡して、API 一覧を定義する関数を作る */
+/** プロダクトの役割と URL のプレフィックスを渡して、API 一覧を定義する関数を作る */
 export const apiListOf =
-  <Role extends string>() =>
+  <Role extends string>(prefixes: PathPrefixes<Role>) =>
   <const T extends Record<string, Api<Role>>>(apis: T): T => {
     const seen = new Map<string, string>();
-    for (const [id, { method, path }] of Object.entries(apis)) {
+    for (const [id, { method, path, access }] of Object.entries(apis)) {
+      assertPrefix(id, path, access, prefixes);
       const key = `${method} ${path.replace(/\{[^}]*\}/g, "{}")}`;
       const other = seen.get(key);
       if (other)

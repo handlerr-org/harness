@@ -1,4 +1,4 @@
-import type { RoleNames } from "../roles.ts";
+import type { PathPrefixes, RoleNames } from "../roles.ts";
 
 export const roles = {
   guest: "顧客（ログイン前）",
@@ -9,6 +9,16 @@ export const roles = {
 } as const satisfies RoleNames<string>;
 
 export type Role = keyof typeof roles;
+
+/** URL のプレフィックス。スタッフと管理者は同じ画面と API を使うので、同じにする */
+export const prefixes = {
+  public: "/public",
+  guest: "/public",
+  customer: "/customer",
+  staff: "/org",
+  owner: "/org",
+  operator: "/admin",
+} as const satisfies PathPrefixes<Role>;
 
 export const actors = {
   ...roles,

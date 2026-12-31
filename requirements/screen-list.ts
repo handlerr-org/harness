@@ -1,4 +1,10 @@
-import { type Access, type RoleNames, accessToText } from "./roles.ts";
+import {
+  type Access,
+  type PathPrefixes,
+  type RoleNames,
+  accessToText,
+  assertPrefix,
+} from "./roles.ts";
 
 /** Web とモバイルに共通の項目 */
 export type Screen<Role extends string> = {
@@ -31,10 +37,11 @@ const assertUnique = (label: string, entries: [id: string, path: string | undefi
   }
 };
 
-/** プロダクトの役割を渡して、Web の画面一覧を定義する関数を作る。キーは画面 ID */
+/** プロダクトの役割と URL のプレフィックスを渡して、Web の画面一覧を定義する関数を作る。キーは画面 ID */
 export const webScreenListOf =
-  <Role extends string>() =>
+  <Role extends string>(prefixes: PathPrefixes<Role>) =>
   <const T extends Record<string, WebScreen<Role>>>(screens: T): T => {
+    for (const [id, s] of Object.entries(screens)) assertPrefix(id, s.path, s.access, prefixes);
     assertUnique(
       "パス",
       Object.entries(screens).map(([id, s]) => [id, s.path]),
@@ -42,10 +49,13 @@ export const webScreenListOf =
     return screens;
   };
 
-/** プロダクトの役割を渡して、モバイルアプリの画面一覧を定義する関数を作る。キーは画面 ID */
+/** プロダクトの役割と URL のプレフィックスを渡して、モバイルアプリの画面一覧を定義する関数を作る。キーは画面 ID */
 export const mobileScreenListOf =
-  <Role extends string>() =>
+  <Role extends string>(prefixes: PathPrefixes<Role>) =>
   <const T extends Record<string, MobileScreen<Role>>>(screens: T): T => {
+    for (const [id, s] of Object.entries(screens)) {
+      if (s.deepLink) assertPrefix(id, s.deepLink, s.access, prefixes);
+    }
     assertUnique(
       "ディープリンク",
       Object.entries(screens).map(([id, s]) => [id, s.deepLink]),

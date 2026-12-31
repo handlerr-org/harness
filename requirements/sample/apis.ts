@@ -1,107 +1,107 @@
 import { apiListOf } from "../api-list.ts";
-import type { Role } from "./roles.ts";
+import { type Role, prefixes } from "./roles.ts";
 
-export const apis = apiListOf<Role>()({
+export const apis = apiListOf<Role>(prefixes)({
   // 顧客向け（toC）
   listSalons: {
     method: "GET",
-    path: "/salons",
+    path: "/public/salons",
     summary: "サロンを探す",
     access: "public",
   },
   getSalon: {
     method: "GET",
-    path: "/salons/{salonId}",
+    path: "/public/salons/{salonId}",
     summary: "サロンの情報とメニューを取得する",
     access: "public",
   },
   listOpenSlots: {
     method: "GET",
-    path: "/salons/{salonId}/open-slots",
+    path: "/public/salons/{salonId}/open-slots",
     summary: "予約できる時間を一覧で取得する",
     access: "public",
   },
   listSalonReviews: {
     method: "GET",
-    path: "/salons/{salonId}/reviews",
+    path: "/public/salons/{salonId}/reviews",
     summary: "サロンの口コミを一覧で取得する",
     access: "public",
   },
   createAppointment: {
     method: "POST",
-    path: "/salons/{salonId}/appointments",
+    path: "/customer/salons/{salonId}/appointments",
     summary: "予約する",
     access: ["customer"],
   },
   createMe: {
     method: "POST",
-    path: "/me",
+    path: "/public/customers",
     summary: "会員登録する",
     access: ["guest"],
   },
   getMe: {
     method: "GET",
-    path: "/me",
+    path: "/customer/profile",
     summary: "自分の会員情報を取得する",
     access: ["customer"],
   },
   updateMe: {
     method: "PATCH",
-    path: "/me",
+    path: "/customer/profile",
     summary: "自分の会員情報を変える",
     access: ["customer"],
   },
   deleteMe: {
     method: "DELETE",
-    path: "/me",
+    path: "/customer/profile",
     summary: "退会する",
     access: ["customer"],
   },
   listMyAppointments: {
     method: "GET",
-    path: "/me/appointments",
+    path: "/customer/appointments",
     summary: "自分の予約を一覧で取得する",
     access: ["customer"],
   },
   getMyAppointment: {
     method: "GET",
-    path: "/me/appointments/{appointmentId}",
+    path: "/customer/appointments/{appointmentId}",
     summary: "自分の予約の詳細を取得する",
     access: ["customer"],
   },
   updateMyAppointment: {
     method: "PATCH",
-    path: "/me/appointments/{appointmentId}",
+    path: "/customer/appointments/{appointmentId}",
     summary: "自分の予約の日時を変える",
     access: ["customer"],
   },
   cancelMyAppointment: {
     method: "POST",
-    path: "/me/appointments/{appointmentId}/cancel",
+    path: "/customer/appointments/{appointmentId}/cancel",
     summary: "自分の予約を取り消す",
     access: ["customer"],
   },
   createReview: {
     method: "POST",
-    path: "/me/appointments/{appointmentId}/review",
+    path: "/customer/appointments/{appointmentId}/review",
     summary: "来店した予約に口コミを書く",
     access: ["customer"],
   },
   listFavorites: {
     method: "GET",
-    path: "/me/favorites",
+    path: "/customer/favorites",
     summary: "お気に入りのサロンを一覧で取得する",
     access: ["customer"],
   },
   addFavorite: {
     method: "PUT",
-    path: "/me/favorites/{salonId}",
+    path: "/customer/favorites/{salonId}",
     summary: "サロンをお気に入りに入れる",
     access: ["customer"],
   },
   removeFavorite: {
     method: "DELETE",
-    path: "/me/favorites/{salonId}",
+    path: "/customer/favorites/{salonId}",
     summary: "サロンをお気に入りから外す",
     access: ["customer"],
   },
@@ -253,7 +253,7 @@ export const apis = apiListOf<Role>()({
   },
   applyForService: {
     method: "POST",
-    path: "/org/applications",
+    path: "/public/salon-applications",
     summary: "サービスの利用を申し込む",
     access: "public",
   },
@@ -413,13 +413,13 @@ export const apis = apiListOf<Role>()({
   // 共通
   listNotices: {
     method: "GET",
-    path: "/notices",
+    path: "/public/notices",
     summary: "お知らせを一覧で取得する",
     access: "public",
   },
   createInquiry: {
     method: "POST",
-    path: "/inquiries",
+    path: "/public/inquiries",
     summary: "運営に問い合わせる",
     access: "public",
   },
