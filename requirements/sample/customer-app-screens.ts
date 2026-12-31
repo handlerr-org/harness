@@ -4,13 +4,19 @@ import type { Role } from "./roles.ts";
 export const customerAppScreens = mobileScreenListOf<Role>()({
   home: {
     name: "ホーム",
-    purpose: "次の予約とメニューを見る",
+    purpose: "次の予約を見て、サロンを探す",
     access: "public",
+  },
+  salonDetail: {
+    name: "サロンの詳細",
+    purpose: "メニューと料金、空き時間を見る",
+    access: "public",
+    deepLink: "/salons/{salonId}", // サロンが共有したリンクから開く
   },
   booking: {
     name: "予約",
-    purpose: "メニューと空き時間を選んで予約する",
-    access: "public",
+    purpose: "メニューと時間を選んで予約する",
+    access: ["customer"],
   },
   login: {
     name: "ログイン",

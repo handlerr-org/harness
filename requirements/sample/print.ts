@@ -9,22 +9,30 @@ import { adminWebScreens } from "./admin-web-screens.ts";
 import { apis } from "./apis.ts";
 import { customerAppScreens } from "./customer-app-screens.ts";
 import { customerWebScreens } from "./customer-web-screens.ts";
+import { orgWebScreens } from "./org-web-screens.ts";
 import { useCaseApis } from "./use-case-apis.ts";
-import { adminWebLinks, customerAppLinks, customerWebLinks } from "./use-case-screens.ts";
+import {
+  adminWebLinks,
+  customerAppLinks,
+  customerWebLinks,
+  orgWebLinks,
+} from "./use-case-screens.ts";
 import { useCases } from "./use-cases.ts";
 
 const sections: [title: string, table: string][] = [
   ["ユースケース一覧", useCasesToMarkdown(useCases)],
   ["画面一覧（顧客向け Web）", webToMarkdown(customerWebScreens)],
   ["画面一覧（顧客向けアプリ）", mobileToMarkdown(customerAppScreens)],
-  ["画面一覧（管理画面）", webToMarkdown(adminWebScreens)],
+  ["画面一覧（サロン向け Web）", webToMarkdown(orgWebScreens)],
+  ["画面一覧（運営向け Web）", webToMarkdown(adminWebScreens)],
   ["API 一覧", apisToMarkdown(apis)],
   [
     "ユースケースと画面",
     useCaseScreensToMarkdown(useCases, {
       "顧客向け Web": { links: customerWebLinks, screens: customerWebScreens },
       顧客向けアプリ: { links: customerAppLinks, screens: customerAppScreens },
-      管理画面: { links: adminWebLinks, screens: adminWebScreens },
+      "サロン向け Web": { links: orgWebLinks, screens: orgWebScreens },
+      "運営向け Web": { links: adminWebLinks, screens: adminWebScreens },
     }),
   ],
   ["ユースケースと API", useCaseApisToMarkdown(useCaseApis, useCases, apis)],

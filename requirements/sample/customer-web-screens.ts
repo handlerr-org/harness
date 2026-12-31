@@ -2,17 +2,23 @@ import { webScreenListOf } from "../screen-list.ts";
 import type { Role } from "./roles.ts";
 
 export const customerWebScreens = webScreenListOf<Role>()({
-  home: {
-    name: "トップ",
+  salonSearch: {
+    name: "サロンを探す",
     path: "/",
-    purpose: "メニューと料金を見る",
+    purpose: "地域と日時でサロンを探す",
+    access: "public",
+  },
+  salonDetail: {
+    name: "サロンの詳細",
+    path: "/salons/{salonId}",
+    purpose: "メニューと料金、空き時間を見る",
     access: "public",
   },
   booking: {
     name: "予約",
-    path: "/book",
-    purpose: "メニューと空き時間を選んで予約する",
-    access: "public",
+    path: "/salons/{salonId}/book",
+    purpose: "メニューと時間を選んで予約する",
+    access: ["customer"],
   },
   login: {
     name: "ログイン",
