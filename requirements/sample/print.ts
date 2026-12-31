@@ -1,27 +1,30 @@
 // 例の一覧とひも付けを Markdown の表で出力する。
-// 使い方: node requirements/example/print.ts
+// 使い方: node requirements/sample/print.ts
 import { toMarkdown as apisToMarkdown } from "../api-list.ts";
 import { mobileToMarkdown, webToMarkdown } from "../screen-list.ts";
 import { toMarkdown as useCaseApisToMarkdown } from "../use-case-apis.ts";
 import { toMarkdown as useCasesToMarkdown } from "../use-case-list.ts";
 import { toMarkdown as useCaseScreensToMarkdown } from "../use-case-screens.ts";
+import { adminWebScreens } from "./admin-web-screens.ts";
 import { apis } from "./apis.ts";
-import { mobileScreens } from "./mobile-screens.ts";
+import { customerAppScreens } from "./customer-app-screens.ts";
+import { customerWebScreens } from "./customer-web-screens.ts";
 import { useCaseApis } from "./use-case-apis.ts";
-import { mobileLinks, webLinks } from "./use-case-screens.ts";
+import { adminWebLinks, customerAppLinks, customerWebLinks } from "./use-case-screens.ts";
 import { useCases } from "./use-cases.ts";
-import { webScreens } from "./web-screens.ts";
 
 const sections: [title: string, table: string][] = [
   ["ユースケース一覧", useCasesToMarkdown(useCases)],
-  ["画面一覧（Web）", webToMarkdown(webScreens)],
-  ["画面一覧（モバイル）", mobileToMarkdown(mobileScreens)],
+  ["画面一覧（顧客向け Web）", webToMarkdown(customerWebScreens)],
+  ["画面一覧（顧客向けアプリ）", mobileToMarkdown(customerAppScreens)],
+  ["画面一覧（管理画面）", webToMarkdown(adminWebScreens)],
   ["API 一覧", apisToMarkdown(apis)],
   [
     "ユースケースと画面",
     useCaseScreensToMarkdown(useCases, {
-      Web: { links: webLinks, screens: webScreens },
-      モバイル: { links: mobileLinks, screens: mobileScreens },
+      "顧客向け Web": { links: customerWebLinks, screens: customerWebScreens },
+      顧客向けアプリ: { links: customerAppLinks, screens: customerAppScreens },
+      管理画面: { links: adminWebLinks, screens: adminWebScreens },
     }),
   ],
   ["ユースケースと API", useCaseApisToMarkdown(useCaseApis, useCases, apis)],
