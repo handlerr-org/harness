@@ -1,3 +1,5 @@
+import { type Access, type RoleNames, accessToText } from "./roles.ts";
+
 /** Web とモバイルに共通の項目 */
 export type Screen<Role extends string> = {
   /** 画面の名前 */
@@ -5,7 +7,7 @@ export type Screen<Role extends string> = {
   /** 利用者がこの画面でできること */
   purpose: string;
   /** 開ける人。ログインなしで開けるなら "public" */
-  access: "public" | readonly [Role, ...Role[]];
+  access: Access<Role>;
 };
 
 export type WebScreen<Role extends string> = Screen<Role> & {
@@ -51,23 +53,36 @@ export const mobileScreenListOf =
     return screens;
   };
 
-const toTable = (
+const toTable = <Role extends string>(
   label: string,
-  screens: Readonly<Record<string, Screen<string>>>,
-  pathOf: (id: string) => string | undefined,
+  rows: [id: string, screen: Screen<Role>, path: string | undefined][],
+  roles: RoleNames<Role>,
 ): string =>
   [
     `| ID | 画面 | ${label} | できること | 開ける人 |`,
     "| --- | --- | --- | --- | --- |",
-    ...Object.entries(screens).map(([id, { name, purpose, access }]) => {
-      const path = pathOf(id);
-      const who = access === "public" ? "誰でも" : access.join(", ");
-      return `| ${id} | ${name} | ${path ? `\`${path}\`` : "なし"} | ${purpose} | ${who} |`;
-    }),
+    ...rows.map(
+      ([id, { name, purpose, access }, path]) =>
+        `| ${id} | ${name} | ${path ? `\`${path}\`` : "なし"} | ${purpose} | ${accessToText(access, roles)} |`,
+    ),
   ].join("\n");
 
-export const webToMarkdown = (screens: Readonly<Record<string, WebScreen<string>>>): string =>
-  toTable("パス", screens, (id) => screens[id]?.path);
+export const webToMarkdown = <Role extends string>(
+  screens: Readonly<Record<string, WebScreen<Role>>>,
+  roles: RoleNames<Role>,
+): string =>
+  toTable(
+    "パス",
+    Object.entries(screens).map(([id, s]) => [id, s, s.path]),
+    roles,
+  );
 
-export const mobileToMarkdown = (screens: Readonly<Record<string, MobileScreen<string>>>): string =>
-  toTable("ディープリンク", screens, (id) => screens[id]?.deepLink);
+export const mobileToMarkdown = <Role extends string>(
+  screens: Readonly<Record<string, MobileScreen<Role>>>,
+  roles: RoleNames<Role>,
+): string =>
+  toTable(
+    "ディープリンク",
+    Object.entries(screens).map(([id, s]) => [id, s, s.deepLink]),
+    roles,
+  );

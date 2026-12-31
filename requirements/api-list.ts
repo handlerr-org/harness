@@ -1,3 +1,5 @@
+import { type Access, type RoleNames, accessToText } from "./roles.ts";
+
 export type Api<Role extends string> = {
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   /** パスの変数は OpenAPI と同じ `{id}` の形で書く */
@@ -5,7 +7,7 @@ export type Api<Role extends string> = {
   /** 何をする API か */
   summary: string;
   /** 呼べる人。ログインなしで呼べるなら "public" */
-  access: "public" | readonly [Role, ...Role[]];
+  access: Access<Role>;
 };
 
 /** プロダクトの役割を渡して、API 一覧を定義する関数を作る */
@@ -24,12 +26,15 @@ export const apiListOf =
   };
 
 /** API 一覧を Markdown の表にする */
-export const toMarkdown = (apis: Record<string, Api<string>>): string =>
+export const toMarkdown = <Role extends string>(
+  apis: Readonly<Record<string, Api<Role>>>,
+  roles: RoleNames<Role>,
+): string =>
   [
     "| ID | メソッド | パス | 内容 | 呼べる人 |",
     "| --- | --- | --- | --- | --- |",
-    ...Object.entries(apis).map(([id, api]) => {
-      const access = api.access === "public" ? "誰でも" : api.access.join(", ");
-      return `| ${id} | ${api.method} | \`${api.path}\` | ${api.summary} | ${access} |`;
-    }),
+    ...Object.entries(apis).map(
+      ([id, api]) =>
+        `| ${id} | ${api.method} | \`${api.path}\` | ${api.summary} | ${accessToText(api.access, roles)} |`,
+    ),
   ].join("\n");

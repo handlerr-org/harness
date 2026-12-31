@@ -1,4 +1,9 @@
-import type { UnusedScreen, UseCaseScreens } from "../use-case-screens.ts";
+import type {
+  UnlinkedUseCase,
+  UnusedScreen,
+  UseCaseScreens,
+  UseCasesWithoutScreen,
+} from "../use-case-screens.ts";
 import type { AdminWebScreenId } from "./admin-web-screens.ts";
 import type { CustomerAppScreenId } from "./customer-app-screens.ts";
 import type { CustomerWebScreenId } from "./customer-web-screens.ts";
@@ -10,17 +15,6 @@ export const customerWebLinks = {
   bookAppointment: ["salonDetail", "booking"],
   cancelAppointment: ["appointments", "appointmentDetail"],
   signIn: ["login"],
-
-  // ほかの画面で行うか、自動で動く
-  remindAppointment: [],
-  applyForService: [],
-  checkSchedule: [],
-  changeMenu: [],
-  changeBusinessHours: [],
-  inviteStaff: [],
-  changePlan: [],
-  reviewApplication: [],
-  suspendSalon: [],
 } as const satisfies UseCaseScreens<UseCaseId, CustomerWebScreenId>;
 
 export const customerAppLinks = {
@@ -28,17 +22,6 @@ export const customerAppLinks = {
   bookAppointment: ["salonDetail", "booking"],
   cancelAppointment: ["home", "appointmentDetail"],
   signIn: ["login"],
-
-  // ほかの画面で行うか、自動で動く
-  remindAppointment: [],
-  applyForService: [],
-  checkSchedule: [],
-  changeMenu: [],
-  changeBusinessHours: [],
-  inviteStaff: [],
-  changePlan: [],
-  reviewApplication: [],
-  suspendSalon: [],
 } as const satisfies UseCaseScreens<UseCaseId, CustomerAppScreenId>;
 
 export const orgWebLinks = {
@@ -49,33 +32,17 @@ export const orgWebLinks = {
   inviteStaff: ["members"],
   changePlan: ["plan"],
   signIn: ["login"],
-
-  // ほかの画面で行うか、自動で動く
-  findSalon: [],
-  bookAppointment: [],
-  cancelAppointment: [],
-  remindAppointment: [],
-  reviewApplication: [],
-  suspendSalon: [],
 } as const satisfies UseCaseScreens<UseCaseId, OrgWebScreenId>;
 
 export const adminWebLinks = {
   reviewApplication: ["salons", "salonDetail"],
   suspendSalon: ["salons", "salonDetail"],
   signIn: ["login"],
-
-  // ほかの画面で行うか、自動で動く
-  findSalon: [],
-  bookAppointment: [],
-  cancelAppointment: [],
-  remindAppointment: [],
-  applyForService: [],
-  checkSchedule: [],
-  changeMenu: [],
-  changeBusinessHours: [],
-  inviteStaff: [],
-  changePlan: [],
 } as const satisfies UseCaseScreens<UseCaseId, AdminWebScreenId>;
+
+export const withoutScreen = {
+  remindAppointment: "決まった時刻に自動で動く",
+} as const satisfies UseCasesWithoutScreen<UseCaseId>;
 
 // 使われていない画面があると、コンパイルエラーになる
 true satisfies [UnusedScreen<CustomerWebScreenId, typeof customerWebLinks>] extends [never]
@@ -88,3 +55,12 @@ true satisfies [UnusedScreen<OrgWebScreenId, typeof orgWebLinks>] extends [never
 true satisfies [UnusedScreen<AdminWebScreenId, typeof adminWebLinks>] extends [never]
   ? true
   : never;
+
+// 画面がないのに、withoutScreen に理由を書いていないユースケースがあると、コンパイルエラーになる
+type AllLinks =
+  | typeof customerWebLinks
+  | typeof customerAppLinks
+  | typeof orgWebLinks
+  | typeof adminWebLinks
+  | typeof withoutScreen;
+true satisfies [UnlinkedUseCase<UseCaseId, AllLinks>] extends [never] ? true : never;

@@ -1,5 +1,17 @@
-/** 顧客、サロンのスタッフ、サロンの管理者、SaaS の運営者 */
-export type Role = "customer" | "staff" | "owner" | "operator";
+import type { RoleNames } from "../roles.ts";
 
-/** 自動で動くユースケースは "system" が行う */
-export type Actor = Role | "system";
+export const roles = {
+  customer: "顧客",
+  staff: "サロンのスタッフ",
+  owner: "サロンの管理者",
+  operator: "運営者",
+} as const satisfies RoleNames<string>;
+
+export type Role = keyof typeof roles;
+
+export const actors = {
+  ...roles,
+  system: "システム（自動）",
+} as const satisfies RoleNames<string>;
+
+export type Actor = keyof typeof actors;
