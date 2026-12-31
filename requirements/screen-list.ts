@@ -6,7 +6,7 @@ export type Screen<Role extends string> = {
   name: string;
   /** 利用者がこの画面でできること */
   purpose: string;
-  /** 開ける人。ログインなしで開けるなら "public" */
+  /** 開ける人。誰でも開けるなら "public" */
   access: Access<Role>;
 };
 

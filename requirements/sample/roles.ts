@@ -1,7 +1,8 @@
 import type { RoleNames } from "../roles.ts";
 
 export const roles = {
-  customer: "顧客",
+  guest: "顧客（ログイン前）",
+  customer: "顧客（ログイン後）",
   staff: "サロンのスタッフ",
   owner: "サロンの管理者",
   operator: "運営者",

@@ -6,7 +6,7 @@ export type Api<Role extends string> = {
   path: `/${string}`;
   /** 何をする API か */
   summary: string;
-  /** 呼べる人。ログインなしで呼べるなら "public" */
+  /** 呼べる人。誰でも呼べるなら "public" */
   access: Access<Role>;
 };
 
