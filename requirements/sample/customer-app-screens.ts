@@ -37,13 +37,13 @@ export const customerAppScreens = mobileScreenListOf<Role>()({
     name: "予約の詳細",
     purpose: "予約の内容を確かめ、日時の変更や取り消しをする",
     access: ["customer"],
-    deepLink: "/appointments/{appointmentId}", // 予約の確定や前日の通知から開く
+    deepLink: "/my/appointments/{appointmentId}", // 予約の確定や前日の通知から開く
   },
   reviewNew: {
     name: "口コミを書く",
     purpose: "来店したサロンの評価と感想を書く",
     access: ["customer"],
-    deepLink: "/appointments/{appointmentId}/review", // 来店後の通知から開く
+    deepLink: "/my/appointments/{appointmentId}/review", // 来店後の通知から開く
   },
   favorites: {
     name: "お気に入り",

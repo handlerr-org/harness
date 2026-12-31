@@ -14,10 +14,10 @@ export const customerWebLinks = {
   learnService: ["top"],
   signUp: ["signUp"],
   continueBooking: ["salonDetail", "login", "signUp"],
-  findSalon: ["salonSearch", "salonDetail"],
+  findSalon: ["salonSearch", "salonDetail", "memberSalonSearch", "memberSalonDetail"],
   viewNextAppointment: ["home"],
-  saveFavorite: ["salonDetail", "favorites"],
-  bookAppointment: ["salonDetail", "booking"],
+  saveFavorite: ["memberSalonDetail", "favorites"],
+  bookAppointment: ["memberSalonDetail", "booking"],
   rescheduleAppointment: ["appointmentDetail"],
   cancelAppointment: ["appointments", "appointmentDetail"],
   viewHistory: ["appointments"],
@@ -27,8 +27,8 @@ export const customerWebLinks = {
   signOut: ["profile"],
   signIn: ["login"],
   resetPassword: ["passwordReset"],
-  readNotice: ["notices"],
-  sendInquiry: ["contact"],
+  readNotice: ["notices", "memberNotices"],
+  sendInquiry: ["contact", "memberContact"],
 } as const satisfies UseCaseScreens<UseCaseId, CustomerWebScreenId>;
 
 export const customerAppLinks = {
