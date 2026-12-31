@@ -18,10 +18,10 @@ import {
   customerWebLinks,
   orgWebLinks,
 } from "./use-case-screens.ts";
-import { useCases } from "./use-cases.ts";
+import { useCaseGroups, useCases } from "./use-cases.ts";
 
 const sections: [title: string, table: string][] = [
-  ["ユースケース一覧", useCasesToMarkdown(useCases, actors)],
+  ["ユースケース一覧", useCasesToMarkdown(useCases, actors, useCaseGroups)],
   ["画面一覧（顧客向け Web）", webToMarkdown(customerWebScreens, roles)],
   ["画面一覧（顧客向けアプリ）", mobileToMarkdown(customerAppScreens, roles)],
   ["画面一覧（サロン向け Web）", webToMarkdown(orgWebScreens, roles)],
